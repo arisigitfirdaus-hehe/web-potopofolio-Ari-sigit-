@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Portfolio - Ari Sigit Firdaus</title>
+    <style>
+        /* ==========================================================
+           1. CORE VARIABEL & RESET
+           ========================================================== */
+        :root {
+            --bg-main: #030712;
+            --bg-card: rgba(17, 24, 39, 0.7);
+            --border-glow: rgba(139, 92, 246, 0.15);
+            --text-primary: #f9fafb;
+            --text-secondary: #9ca3af;
+            --accent-purple: #8b5cf6;
+            --accent-cyan: #06b6d4;
+            --gradient-primary: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+            --gradient-text: linear-gradient(to right, #a78bfa, #60a5fa, #22d3ee);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 24px;
+        }
+
+        /* Gradient Text Helper */
+        .g-text {
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ==========================================================
+           2. PREMIUM GLASS NAVBAR
+           ========================================================== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(3, 7, 18, 0.4);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-brand {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--text-primary);
+        }
+
+        .nav-brand span {
+            color: var(--accent-purple);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+            text-shadow: 0 0 10px rgba(139, 92, 246, 0.4);
+        }
+
+        /* ==========================================================
+           3. FUTURISTIC HERO SECTION
+           ========================================================== */
+        .hero-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 80px 8%;
+            min-height: 90vh;
+            position: relative;
+        }
+
+        /* Efek Lampu Latar Belakang */
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+            top: 10%;
+            left: -10%;
+            z-index: 0;
+        }
+
+        .hero-text {
+            flex: 1.2;
+            max-width: 650px;
+            z-index: 10;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: #a78bfa;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-text h1 {
+            font-size: 64px;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 520px;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn-gradient {
+            text-decoration: none;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 16px 36px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 30px rgba(139, 92, 246, 0.6);
+        }
+
+        .btn-outline {
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-primary);
+            padding: 16px 36px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Foto dengan Glass Card Frame */
+        .hero-image-area {
+            flex: 0.8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .image-glow-wrapper {
+            position: relative;
+            width: 340px;
+            height: 440px;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .image-glow-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 60%, rgba(3, 7, 18, 0.9));
+            z-index: 3;
+        }
+
+        .hero-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 2;
+            position: relative;
+        }
+
+        /* ==========================================================
+           4. SECTIONS COMPONENT (JUDUL BARU)
+           ========================================================== */
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        .section-header span {
+            color: var(--accent-purple);
+            text-transform: uppercase;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .section-header h2 {
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-top: 8px;
+        }
+
+        /* ==========================================================
+           5. MODERN TENTANG SAYA & SOFT SKILLS GRID
+           ========================================================== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 48px;
+        }
+
+        .about-bio {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glow);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .about-bio p {
+            font-size: 17px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            text-align: justify;
+        }
+
+        .about-bio p strong {
+            color: var(--text-primary);
+        }
+
+        .soft-skills-layout h3 {
+            font-size: 20px;
+            margin-bottom: 24px;
+            font-weight: 700;
+        }
+
+        .soft-skills-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .soft-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .soft-card::before {
+            content: '✦';
+            color: var(--accent-cyan);
+            font-size: 18px;
+        }
+
+        .soft-card:hover {
+            background: rgba(139, 92, 246, 0.05);
+            border-color: rgba(139, 92, 246, 0.2);
+            transform: translateX(5px);
+        }
+
+        /* ==========================================================
+           6. MATRIX KEAHLIAN (TECH STACKS)
+           ========================================================== */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .tech-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 30px;
+            border-radius: 16px;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tech-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-purple);
+            box-shadow: 0 12px 30px rgba(139, 92, 246, 0.1);
+        }
+
+        .tech-card h3 {
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+
+        .tech-badge {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-mid {
+            background: rgba(139, 92, 246, 0.15);
+            color: #c084fc;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .badge-beg {
+            background: rgba(6, 182, 212, 0.15);
+            color: #22d3ee;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
+        /* ==========================================================
+           7. CRYPTO-STYLE CARDS (PROYEK/EXPERIENCE)
+           ========================================================== */
+        .category-label {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 40px 0 24px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .category-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 28px;
+        }
+
+        .showcase-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 20px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+
+        .showcase-card:hover {
+            border-color: rgba(255, 255, 255, 0.1);
+            background: rgba(23, 37, 66, 0.4);
+            transform: translateY(-4px);
+        }
+
+        .showcase-info h4 {
+            font-size: 20px;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .showcase-info p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            text-align: justify;
+        }
+
+        .tag-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag-pool span {
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            padding: 4px 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* ==========================================================
+           8. TIMELINE PENDIDIKAN & INFO ORGANISASI
+           ========================================================== */
+        .info-split-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .glass-panel {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 40px;
+            border-radius: 24px;
+        }
+
+        .glass-panel h3 {
+            font-size: 22px;
+            margin-bottom: 28px;
+            font-weight: 700;
+        }
+
+        .timeline-card h4 {
+            font-size: 19px;
+            color: var(--accent-purple);
+        }
+
+        .timeline-card .school-type {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin: 4px 0 12px 0;
+        }
+
+        .timeline-card .badge-year {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            background: rgba(255,255,255,0.05);
+            padding: 4px 14px;
+            border-radius: 20px;
+            color: var(--text-primary);
+        }
+
+        .check-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .check-list li {
+            font-size: 16px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .check-list li::before {
+            content: '✓';
+            color: var(--accent-cyan);
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* ==========================================================
+           9. PREMIUM CONTACT FOOTER
+           ========================================================== */
+        .contact-box-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .contact-pill {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 24px;
+            border-radius: 16px;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        .contact-pill:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-pill h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .contact-pill p {
+            font-size: 15px;
+            color: var(--text-primary);
+            word-break: break-word;
+        }
+
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            text-align: center;
+            color: #6b7280;
+            font-size: 14px;
+            background: #020613;
+        }
+
+        /* ==========================================================
+           10. ULTRA RESPONSIVE BREAKPOINTS
+           ========================================================== */
+        @media (max-width: 992px) {
+            .hero-section {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 50px;
+                padding-top: 40px;
+            }
+            .hero-text {
+                max-width: 100%;
+            }
+            .hero-text h1 {
+                font-size: 46px;
+            }
+            .cta-group {
+                justify-content: center;
+            }
+            .about-grid, .info-split-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Menyederhanakan menu di mobile browser */
+            }
+            .container {
+                padding: 60px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">ari<span>sigit.</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#about">Tentang</a></li>
+            <li><a href="#skills">Keahlian</a></li>
+            <li><a href="#projects">Proyek</a></li>
+            <li><a href="#edu">Edukasi</a></li>
+            <li><a href="#contact">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <header id="home" class="hero-section">
+        <div class="hero-text">
+            <span class="hero-badge">Siswa Jurusan RPL</span>
+            <h1>Halo, Saya <br><span class="g-text">Ari Sigit Firdaus</span></h1>
+            <p>Siswa dari SMK Negeri 2 Kota Sukabumi yang berfokus membangun solusi rekayasa perangkat lunak dan aplikasi web.</p>
+            <div class="cta-group">
+ 
+
+            </div>
+        </div>
+        <div class="hero-image-area">
+            <div class="image-glow-wrapper">
+                <img src="ari2.jpeg" alt="Ari Sigit Firdaus" class="hero-photo">
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="container">
+        <div class="section-header">
+           
+            <h2>Tentang Saya</h2>
+        </div>
+        <div class="about-grid">
+            <div class="about-bio">
+                Saya adalah siswa SMK aktif jurusan Rekayasa Perangkat Lunak (RPL) yang memiliki fondasi dan kemampuan dasar dalam pemrograman web, khususnya menggunakan HTML, CSS, Bootstrap, PHP, dan Laravel. Selain fokus di bidang web development, saya juga memiliki ketertarikan dan keterampilan dalam pembuatan game sederhana serta visualisasi animasi 3D. Sebagai seorang pelajar yang adaptif dan memiliki motivasi belajar yang tinggi, saya siap untuk terus mengembangkan kemampuan saya di dunia industri. Saya berkomitmen untuk mdedikasikan waktu dan keahlian yang saya miliki guna mendukung, membantu, serta memperlancar berbagai pekerjaan dan operasional di perusahaan selama masa PKL.
+            </div>
+            <div class="soft-skills-layout">
+                <h3>Karakter & Soft Skill</h3>
+                <div class="soft-skills-grid">
+                    <div class="soft-card">Kerja Sama Tim</div>
+                    <div class="soft-card">Adaptasi Lingkungan Baru Cepat</div>
+                    <div class="soft-card">disiplin</div>
+                    <div class="soft-card">Kemauan Belajar Hal Baru Tinggi</div>
+                    <div class="soft-card">bertanggung Jawab</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="container">
+        <div class="section-header">
+    
+            <h2>Keahlian Utama</h2>
+        </div>
+        <div class="tech-grid">
+            <div class="tech-card">
+                <h3>PHP & Framework Laravel</h3>
+                <span class="tech-badge badge-beg"  >level pemula</span>
+            </div>
+            <div class="tech-card">
+                <h3>HTML, CSS, Bootstrap</h3>
+               <span class="tech-badge badge-mid">level Menengah</span>
+            </div>
+            <div class="tech-card">
+                <h3>C# Programming & MySQL</h3>
+                <span class="tech-badge badge-mid">level Menengah</span>
+            </div>
+            <div class="tech-card">
+                <h3>Figma UI & Blender 3D</h3>
+                <span class="tech-badge badge-beg">level pemula</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="container">
+        <div class="section-header">
+          
+            <h2>Proyek Rekayasa</h2>
+        </div>
+
+        <h3 class="category-label">Aplikasi Web & Sistem Pengolahan Data</h3>
+        <div class="showcase-grid">
+            <div class="showcase-card">
+                <div class="showcase-info">
+                    <h4>(Toko Online)</h4>
+                    <p>Merancang bangun aplikasi perdagangan/toko online fungsional berskala dinamis memanfaatkan fondasi ekosistem Laravel.</p>
+                </div>
+                <div class="tag-pool">
+                    <span>Laravel</span><span>PHP</span><span>E-Commerce</span>
+                </div>
+            </div>
+            <div class="showcase-card">
+                <div class="showcase-info">
+                    <h4> Pendaftaran Mahasiswa Baru</h4>
+                    <p>Mengembangkan aplikasi berbasis backend untuk menunjang kebutuhan manajemen pendaftaran administrasi akademik mahasiswa.</p>
+                </div>
+                <div class="tag-pool">
+                    <span>Laravel</span><span>Database</span><span>PHP Application</span>
+                </div>
+            </div>
+            <div class="showcase-card">
+                <div class="showcase-info">
+                    <h4>Website Profil Informasi Sekolah</h4>
+                    <p>Mengonfigurasi dan mendesain tata letak portal informasi utama web sekolah dengan sistem CMS WordPress.</p>
+                </div>
+                <div class="tag-pool">
+                    <span>WordPress</span><span>CMS Design</span>
+                </div>
+            </div>
+            <div class="showcase-card">
+                <div class="showcase-info">
+                    <h4>Modul CRUD Form Komplet</h4>
+                    <p>Membuat integrasi logika manipulasi entitas database (Create, Read, Update, Delete) terkoneksi engine MySQL.</p>
+                </div>
+                <div class="tag-pool">
+                    <span>PHP Native</span><span>MySQL Data</span>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="category-label">Game Engine & Desain Visual Kreatif</h3>
+        <div class="showcase-grid">
+            <div class="showcase-card">
+                <div class="showcase-info">
+                    <h4>Game Mekanik Tembak 2D & Lompat</h4>
+                    <p>Mendevelop logika pergerakan objek dan skenario rintangan dalam permainan aksi penembak 2D serta arkade melompat.</p>
+                </div>
+                <div class="tag-pool">
+                    <span>C# Script</span><span>Game Dev</span>
+                </div>
+            </div>
+            <div class="showcase-card">
+                <div class="showcase-info">
+                    <h4>Sistem Manajemen Perpustakaan</h4>
+                    <p>Merancang aplikasi desktop berorientasi objek khusus untuk pengelolaan sirkulasi inventaris buku perpustakaan.</p>
+                </div>
+                <div class="tag-pool">
+                    <span>C# Windows</span><span>Desktop Application</span>
+                </div>
+            </div>
+            <div class="showcase-card">
+                <div class="showcase-info">
+                    <h4>Desain Antarmuka Mockup Aplikasi</h4>
+                    <p>Mengonsep alur wireframe dan prototipe desain antarmuka visual (UI/UX) aplikasi interaktif digital menggunakan Figma.</p>
+                </div>
+                <div class="tag-pool">
+                    <span>Figma</span><span>UI/UX Wireframing</span>
+                </div>
+            </div>
+            <div class="showcase-card">
+                <div class="showcase-info">
+                    <h4>Modeling & Animasi Objek 3D</h4>
+                    <p>Membangun aset digital berbasis poligon tiga dimensi dan pergerakan keyframe animasi menggunakan Blender.</p>
+                </div>
+                <div class="tag-pool">
+                    <span>Blender</span><span>3D Art Assets</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="edu" class="container">
+        <div class="section-header">
+    
+            <h2>Edukasi & Afiliasi</h2>
+        </div>
+        <div class="info-split-grid">
+            <div class="glass-panel">
+                <h3>Pendidikan Resmi</h3>
+                <div class="timeline-card">
+                    <h4>SMK Negeri 2 Kota Sukabumi</h4>
+                    <p class="school-type">Kompetensi Keahlian Teknik Informatika / RPL</p>
+                    <span class="badge-year">Periode 2024 - 2027</span>
+                </div>
+            </div>
+            <div class="glass-panel">
+                <h3>Aktivitas Organisasi</h3>
+                <ul class="check-list">
+                    <li>Ekstrakurikuler Bola Voli — Anggota Aktif Lembaga</li>
+                    <li>Ekstrakurikuler Bulu Tangkis — Anggota Aktif Lembaga</li>
+                    <li>Komunitas IT Meaboth — Partisipan Komunitas Aktif</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <div class="section-header">
+            
+            <h2>Kontak Informasi</h2>
+        </div>
+        <div class="contact-box-grid">
+            <div class="contact-pill">
+                <h4>Telepon Seluler / WA</h4>
+                <p>+62 838-2790-4778</p>
+            </div>
+            <div class="contact-pill">
+                <h4>Surat Elektronik (Email)</h4>
+                <p>arisigitfirdaus@gmail.com</p>
+            </div>
+            <div class="contact-pill">
+                <h4>Domisili Tetap</h4>
+                <p>Jl. Otista, Gg. Karya Bakti RT 04/RW 09, Kel. Cijangkar, Kec. Citamiang, Kota Sukabumi, Jawa Barat</p>
+            </div>
+            <div class="contact-pill">
+                <h4>LinkedIn Profesional</h4>
+                <p><a href="https://www.linkedin.com/in/ari-sigit-firdaus-408552417" target="_blank">Ari Sigit Firdaus</a></p>
+            </div>
+             <div class="contact-pill">
+                <h4>akun instagram</h4>
+                <p><a href="https://www.instagram.com/artfs42?igsh=MWZnZmxkZGdva2s3dA%3D%3D&utm_source=qr" target="_blank">instagram</a></p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Ari Sigit Firdaus. All Rights Reserved. Siswa Rekayasa Perangkat Lunak SMKN 2 Sukabumi.</p>
+    </footer>
+
+</body>
+</html>

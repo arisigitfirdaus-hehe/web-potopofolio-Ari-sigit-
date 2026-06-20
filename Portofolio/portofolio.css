@@ -1,0 +1,162 @@
+/* ==========================================================
+   RESET & LAYOUT UMUM
+   ========================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #ffffff; /* Latar belakang putih sesuai gambar */
+    color: #1e293b;            /* Warna teks abu-abu gelap */
+    font-family: sans-serif;
+    overflow-x: hidden;
+}
+
+/* ==========================================================
+   NAVBAR (MENU ATAS)
+   ========================================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: #ffffff;
+}
+
+.nav-brand {
+    font-size: 22px;
+    font-weight: bold;
+    color: #7c3aed; /* Warna ungu brand */
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #475569;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover, 
+.nav-links .active a {
+    color: #7c3aed; /* Efek ungu saat menu aktif/disentuh */
+}
+
+/* ==========================================================
+   HERO SECTION (KONTEN UTAMA SPLIT 2 KLOM)
+   ========================================================== */
+.hero-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 60px 8%;
+    min-height: 80vh;
+}
+
+/* Bagian Teks Kiri */
+.hero-text {
+    flex: 1;
+    max-width: 550px;
+}
+
+.hero-text h3 {
+    color: #7c3aed;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.hero-text h1 {
+    font-size: 56px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.1;
+    margin-bottom: 15px;
+}
+
+.hero-text h4 {
+    font-size: 18px;
+    color: #64748b;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.hero-text p {
+    font-size: 16px;
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+.btn-contact {
+    display: inline-block;
+    text-decoration: none;
+    background-color: #7c3aed;
+    color: #ffffff;
+    padding: 14px 35px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 30px;
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-contact:hover {
+    background-color: #6d28d9;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.5);
+}
+
+/* Bagian Foto Kanan dengan Efek Lingkaran */
+.hero-image-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    height: 450px;
+}
+
+/* Lingkaran Ungu di Belakang Foto */
+.purple-bg-circle {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    background-color: #7c3aed;
+    border-radius: 50%;
+    z-index: 1;
+    /* Efek potongan melengkung sedikit di kiri bawah seperti contoh gambar */
+    border-bottom-left-radius: 40%; 
+}
+
+/* Foto Profil Utama */
+.profile-img {
+    position: relative;
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+    z-index: 2; /* Agar foto berada di depan lingkaran ungu */
+}
+
+/* Responsif untuk Layar HP */
+@media (max-width: 768px) {
+    .hero-container {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 20px;
+    }
+    .hero-text {
+        margin-top: 40px;
+    }
+    .nav-links {
+        display: none; /* Menyembunyikan menu di HP demi kesederhanaan awal */
+    }
+}
